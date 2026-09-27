@@ -97,9 +97,9 @@ function fmtNum(n) {
 }
 
 function badge(source) {
-  return source === 'live'
-    ? `<span class="badge live">Live</span>`
-    : `<span class="badge mock">Mock</span>`;
+  if (source === 'live') return `<span class="badge live">Live</span>`;
+  if (source === 'unavailable') return `<span class="badge mock">Unavailable</span>`;
+  return `<span class="badge mock">Mock</span>`;
 }
 
 function sparkline(points, valueKey) {
@@ -198,11 +198,15 @@ async function loadPurchases() {
 async function loadDownloads() {
   try {
     const d = await fetchJSON('/api/stats/downloads');
-    const cards = d.apps.map(app => `
+    // Real per-app numbers only. When the backend can't read Apple's reports it
+    // sends no apps at all and a note, and this panel shows just that note.
+    const cards = (d.apps || []).map(app => app.error
+      ? `<div class="stat-tile"><div class="stat-label">${app.app}</div><div class="stat-sub">${app.error}</div></div>`
+      : `
       <div class="stat-tile">
         <div class="stat-label">${app.app}</div>
-        <div class="stat-value">${fmtNum(app.totalDownloads)}</div>
-        <div class="stat-sub">${fmtNum(app.last30Days)} in last 30 days</div>
+        <div class="stat-value">${fmtNum(app.last30Days)}</div>
+        <div class="stat-sub">first-time downloads, last 30 days</div>
         ${sparkline(app.dailyTrend, 'count')}
       </div>
     `).join('');
@@ -211,7 +215,7 @@ async function loadDownloads() {
         <div class="panel-title">App Downloads</div>
         ${badge(d.source)}
       </div>
-      <div class="stat-grid">${cards}</div>
+      ${cards ? `<div class="stat-grid">${cards}</div>` : ''}
       ${d.note ? `<div class="panel-note">${d.note}</div>` : ''}
     `);
   } catch (e) {

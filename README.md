@@ -81,3 +81,23 @@ update `DASH_CONFIG.BACKEND_URL` in `live.html` to the Railway URL.
   `WARDROBE-*` codes tied to a specific purchased item today, not general
   percent-off codes; wiring these into checkout is a `cungus/backend/server.js`
   change, not something this dashboard project touches.
+
+### Outreach review
+
+Select **Load review queue** in the authenticated dashboard. The panel uses the
+shared backend's opt-in outreach review API and presents held candidates
+separately from draft approvals.
+
+Regenerate the checked-in browser asset from the dashboard directory with Node
+24+ after editing the Vey source:
+
+```sh
+node --experimental-strip-types --input-type=module -e '
+import {readFileSync,writeFileSync} from "node:fs";
+import {compile} from "../mambru-backend/vey/compile.ts";
+const file = "shared/outreach-review.vey";
+const result = compile(readFileSync(file, "utf8"), {file});
+if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
+writeFileSync("shared/outreach-review.js", "// Generated from outreach-review.vey.\n" + result.code);
+'
+```

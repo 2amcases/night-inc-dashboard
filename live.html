@@ -47,6 +47,28 @@
 
   <div class="panel" id="apicheck-panel" style="margin-bottom:32px"><div class="skel">Loading API checker…</div></div>
 
+  <section class="panel" id="outreach-review" aria-labelledby="outreach-title" style="margin-bottom:32px">
+    <h2 id="outreach-title">Outreach review</h2>
+    <p>Inspect drafts and consent holds before approving a message for review.</p>
+    <fieldset id="outreach-controls">
+      <legend>Review queue</legend>
+      <button type="button" class="btn btn-line" id="outreach-load">Load review queue</button>
+      <p id="outreach-preview"></p>
+      <ul id="outreach-drafts"></ul>
+      <div id="outreach-detail" hidden>
+        <h3 id="outreach-subject"></h3>
+        <p id="outreach-recipient"></p>
+        <p id="outreach-state"></p>
+        <pre id="outreach-text" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+        <details><summary>Verified facts packet</summary>
+          <pre id="outreach-facts" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+        </details>
+        <button type="button" class="btn btn-fill" id="outreach-approve" disabled>Approve this exact draft</button>
+      </div>
+    </fieldset>
+    <p id="outreach-notice" role="status"></p>
+  </section>
+
   <div id="insight-panel"><div class="skel">Generating insight…</div></div>
 
   <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -130,6 +152,7 @@
   };
 </script>
 <script src="shared/dashboard.js"></script>
+<script src="shared/outreach-review.js"></script>
 <script src="shared/apicheck.js"></script>
 <script src="shared/apicheck-panel.js"></script>
 </body>

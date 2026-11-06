@@ -15,7 +15,7 @@ async function fetchJSON(path, opts = {}) {
     headers: { ...(opts.headers || {}), ...(token ? { authorization: `Bearer ${token}` } : {}) },
   });
   if (res.status === 401) { sessionStorage.removeItem(TOKEN_KEY); showAuthGate(); throw new Error('Unauthorized'); }
-  if (!res.ok) throw new Error(`${path} → ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`${path} → ${res.status}`), { status: res.status });
   return res.json();
 }
 
@@ -25,6 +25,7 @@ function showAuthGate() {
   const content = document.getElementById('dashboard-content');
   if (gate) gate.style.display = 'flex';
   if (content) content.style.display = 'none';
+  window.dispatchEvent(new Event('dashboard-auth-required'));
 }
 
 function hideAuthGate() {

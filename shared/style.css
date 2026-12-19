@@ -211,3 +211,8 @@ table.board tr.rank-1 td{color:var(--ice)}
 .apc-method{flex:0 0 100px;width:auto}
 .apc-row>.apc-field{flex:1 1 160px;margin-bottom:0}
 .apc-text{font-family:var(--m);font-size:13px;resize:vertical}
+/* 2AM reviews panel (2026-12-19) */
+.panel-card{border:1px solid var(--border);padding:12px 14px;margin:10px 0}
+.panel-card p{margin:0 0 8px}
+.panel-card .btn{margin-right:8px}
+.panel-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}

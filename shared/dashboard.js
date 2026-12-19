@@ -570,6 +570,7 @@ function refreshAll() {
   loadEngagement();
   loadCoupons();
   if (window.loadShopFunnel) window.loadShopFunnel();
+  if (window.loadShopReviews) window.loadShopReviews();
   const stamp = document.getElementById('last-updated');
   if (stamp) stamp.textContent = `Last updated ${new Date().toLocaleTimeString()}`;
 }

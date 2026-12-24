@@ -60,6 +60,27 @@ async function verifyToken(token) {
 }
 
 async function initAuth() {
+  // Always ready, not only when the page opens signed out: a login that expires brings the sign-in screen back.
+  const submit = document.getElementById('auth-submit');
+  const input  = document.getElementById('auth-input');
+  const error  = document.getElementById('auth-error');
+  const attempt = async () => {
+    const token = await login(input.value);
+    if (token) {
+      sessionStorage.setItem(TOKEN_KEY, token);
+      input.value = '';
+      error.style.display = 'none';
+      hideAuthGate();
+      startDashboard();
+    } else {
+      error.style.display = 'block';
+    }
+  };
+  if (submit && input) {
+    submit.addEventListener('click', attempt);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') attempt(); });
+  }
+
   const stored = sessionStorage.getItem(TOKEN_KEY);
   if (stored && await verifyToken(stored)) {
     hideAuthGate();
@@ -68,25 +89,6 @@ async function initAuth() {
   }
   sessionStorage.removeItem(TOKEN_KEY);
   showAuthGate();
-
-  const submit = document.getElementById('auth-submit');
-  const input  = document.getElementById('auth-input');
-  const error  = document.getElementById('auth-error');
-  if (!submit || !input) return;
-
-  const attempt = async () => {
-    const token = await login(input.value);
-    if (token) {
-      sessionStorage.setItem(TOKEN_KEY, token);
-      error.style.display = 'none';
-      hideAuthGate();
-      startDashboard();
-    } else {
-      error.style.display = 'block';
-    }
-  };
-  submit.addEventListener('click', attempt);
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') attempt(); });
 }
 
 function fmtMoney(cents, currency = 'USD') {
@@ -582,9 +584,13 @@ function refreshAll() {
   if (stamp) stamp.textContent = `Last updated ${new Date().toLocaleTimeString()}`;
 }
 
+let dashboardStarted = false;
 function startDashboard() {
   refreshAll();
-  setInterval(refreshAll, REFRESH_MS);
+  // Signing in again must not add the buttons' actions a second time: one click could then create two coupons.
+  if (dashboardStarted) return;
+  dashboardStarted = true;
+  setInterval(() => { if (sessionStorage.getItem(TOKEN_KEY)) refreshAll(); }, REFRESH_MS);
   const closeBtn = document.getElementById('close-month-btn');
   if (closeBtn) closeBtn.addEventListener('click', closeMonth);
   const cpnBtn = document.getElementById('cpn-create-btn');

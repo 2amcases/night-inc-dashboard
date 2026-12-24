@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Second wall: only this page's own script files run, never code inside text. If you edit the inline script below, the test prints the new hash. -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-dF79KuZf0dQdVCxyl1I7kX5HTve5hH/Kdty5+0CEOZs='; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Live Dashboard — Night.inc</title>
 <meta name="description" content="Real-time studio dashboard — store sales, app downloads, carspootz leaderboard, and monthly winner coupons.">
